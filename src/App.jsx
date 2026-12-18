@@ -1,4 +1,6 @@
 import Nav from './components/Nav.jsx'
+import ScrollRail from './components/ScrollRail.jsx'
+import { useScrollFx } from './useScrollFx.js'
 import Hero from './components/Hero.jsx'
 import Ticker from './components/Ticker.jsx'
 import BigMarquee from './components/BigMarquee.jsx'
@@ -13,13 +15,17 @@ import Roi from './components/Roi.jsx'
 import DayWithVox from './components/DayWithVox.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
 import Trust from './components/Trust.jsx'
+import Founder from './components/Founder.jsx'
 import Faq from './components/Faq.jsx'
 import LeadForm from './components/LeadForm.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
+  useScrollFx()
+
   return (
     <>
+      <ScrollRail />
       <Nav />
       <main>
         <Hero />
@@ -38,6 +44,7 @@ export default function App() {
         <DayWithVox />
         <HowItWorks />
         <Trust />
+        <Founder />
         <Faq />
         <BigMarquee text="Never miss another customer" />
         <LeadForm />

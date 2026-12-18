@@ -311,6 +311,63 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .t-c { bottom: 12%; left: 2%; animation-delay: -3.2s; background: var(--glow); }
 @media (max-width: 560px) { .t-a { left: 0; } .t-b { right: 0; } }
 
+/* Founder: the developer behind Vox */
+.founder-band { background: var(--bg); }
+.founder { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+@media (max-width: 860px) { .founder { grid-template-columns: minmax(0, 1fr); } }
+.founder-photo { position: relative; margin: 0; border-radius: 32px; overflow: hidden; background: var(--night); box-shadow: 0 40px 80px -40px rgba(7,11,18,.7), 0 0 0 1px #1c2738; }
+.founder-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(7,11,18,.55)), radial-gradient(400px 260px at 50% 0%, rgba(92,225,255,.18), transparent 70%); }
+.founder-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.founder-copy { display: grid; gap: 16px; }
+.founder-copy .pill { justify-self: start; color: #0a6f86; background: #e3f8fe; border-color: #9fe6f7; }
+.founder-copy h2 { font-size: clamp(44px, 6vw, 84px); letter-spacing: -0.04em; }
+.founder-role { font: 600 clamp(18px, 1.8vw, 22px) var(--head); color: var(--ink); }
+.founder-role::before { content: ""; display: inline-block; width: 28px; height: 3px; margin-right: 12px; vertical-align: middle; background: var(--glow); }
+.founder-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; }
+@media (max-width: 520px) { .founder-facts { grid-template-columns: minmax(0, 1fr); } }
+.founder-facts div { padding: 18px; border-radius: 20px; background: var(--card); }
+.founder-facts dt { font: 700 clamp(26px, 2.6vw, 36px)/1.05 var(--head); letter-spacing: -0.02em; }
+.founder-facts dd { margin: 6px 0 0; font-size: 14px; color: var(--soft); }
+
+.venture {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+  margin-top: clamp(40px, 6vw, 72px); padding: clamp(24px, 4vw, 52px); border-radius: 32px; color: #f2f6fa;
+  background: radial-gradient(600px 400px at 0% 0%, rgba(232,106,51,.28), transparent 70%), radial-gradient(700px 500px at 100% 100%, rgba(92,225,255,.16), transparent 70%), var(--night);
+}
+@media (max-width: 900px) { .venture { grid-template-columns: minmax(0, 1fr); } }
+.venture-copy { display: grid; gap: 16px; }
+.venture-tag { display: inline-flex; align-items: center; font-weight: 700; color: var(--glow); }
+.venture h3 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.05; }
+.venture-copy > p { color: #b8c5d3; font-size: 17px; }
+.venture-modules { display: flex; flex-wrap: wrap; gap: 8px; }
+.venture-modules li { padding: 7px 13px; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(255,255,255,.07); border: 1px solid #2a3a50; }
+.browser { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transition: transform .4s; }
+.browser:hover { transform: none; }
+@media (max-width: 900px) { .browser { transform: none; } }
+.browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #eef1f4; color: #5b6673; font-size: 12px; font-weight: 600; }
+.browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.browser-bar i:nth-child(2) { background: #febc2e; } .browser-bar i:nth-child(3) { background: #28c840; }
+.browser-bar span { margin-left: 10px; }
+.browser img { display: block; width: 100%; height: auto; }
+
+.work-title { margin: clamp(48px, 6vw, 72px) 0 20px; font-size: clamp(24px, 2.4vw, 32px); }
+.work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .work { grid-template-columns: minmax(0, 1fr); } }
+.work-card { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; text-decoration: none; background: var(--card); border: 1px solid var(--line); transition: transform .2s, box-shadow .2s; }
+.work-card:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -30px rgba(7,11,18,.55); }
+.work-shot { aspect-ratio: 1200 / 583; overflow: hidden; background: var(--night); }
+.work-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+.work-card:hover .work-shot img { transform: scale(1.05); }
+.work-text-logo { display: grid; place-content: center; height: 100%; text-align: center; color: #fff; font: 700 clamp(30px, 3vw, 40px)/1 var(--head); letter-spacing: -0.03em;
+  background: radial-gradient(300px 200px at 50% 120%, rgba(92,225,255,.45), transparent 70%), var(--night); }
+.work-text-logo small { margin-top: 8px; font: 600 13px var(--body); color: var(--glow); letter-spacing: 0; }
+.work-info { display: grid; gap: 8px; padding: 20px; flex: 1; align-content: start; }
+.work-info h4 { margin: 0; font: 700 20px var(--head); }
+.work-info p { color: var(--soft); font-size: 15px; }
+.work-link { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; font-weight: 600; font-size: 14px; color: #0a6f86; }
+@media (prefers-color-scheme: dark) { .work-link { color: var(--glow); } .founder-copy .pill { color: var(--glow); background: rgba(92,225,255,.12); border-color: rgba(92,225,255,.35); } }
+
 /* FAQ */
 .faq { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; }
 @media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); } }
@@ -467,6 +524,81 @@ details p { padding-bottom: 22px; color: var(--soft); max-width: 62ch; }
   }
   body { padding-bottom: 80px; }
   .nav .btn { display: none; }
+}
+
+/* ===== Scroll choreography =====
+   useScrollFx.js writes --e (enter), --p (pass) and --x (exit), each 0 to 1, on tracked elements.
+   Everything is scrubbed to the scroll position, so scrolling back rewinds it.
+   Rules only apply under html.fx, so without JS (or with reduced motion) the page is static. */
+.scroll-bar { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; transform-origin: 0 50%; scale: var(--scroll, 0) 1; background: linear-gradient(90deg, var(--glow), #fff); box-shadow: 0 0 14px var(--glow); pointer-events: none; }
+.rail { display: none; }
+@media (min-width: 1320px) {
+  .fx .rail { display: block; position: fixed; z-index: 35; right: 26px; top: 50%; translate: 0 -50%; width: 3px; height: 48vh; border-radius: 3px; background: rgba(130,150,170,.3); pointer-events: none; }
+  .rail::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--scroll, 0) * 100%); border-radius: 3px; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+  .rail-bot { position: absolute; left: 50%; top: calc(var(--scroll, 0) * 100%); translate: -50% -50%; filter: drop-shadow(0 0 10px rgba(92,225,255,.8)); }
+  .rail-label { position: absolute; right: 30px; top: calc(var(--scroll, 0) * 100%); translate: 0 -50%; white-space: nowrap; padding: 5px 11px; border-radius: 999px; background: var(--night); color: #fff; font-size: 12px; font-weight: 700; box-shadow: 0 0 0 1px #24344a; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero exits like a camera pull-back: copy lifts away, Vox sinks, the wire brain spins and blows up. */
+  .fx .hero-copy { translate: 0 calc(var(--x, 0) * -110px); opacity: calc(1 - var(--x, 0) * 1.4); }
+  .fx .hero .voxbot { scale: calc(1 - var(--x, 0) * .35); translate: 0 calc(var(--x, 0) * 160px); }
+  .fx .hero .hero-net { scale: calc(1 + var(--x, 0) * 1.4); rotate: calc(var(--x, 0) * 75deg); }
+  .fx .hero .b1 { translate: calc(var(--x, 0) * -260px) calc(var(--x, 0) * -140px); }
+  .fx .hero .b2 { translate: calc(var(--x, 0) * 260px) calc(var(--x, 0) * -100px); }
+  .fx .hero .b3 { translate: calc(var(--x, 0) * -300px) calc(var(--x, 0) * 60px); }
+
+  /* Dark sections open like panels: a rounded inset card that expands to full bleed. */
+  .fx :is(.demo-band, .network-band, .cinematic, .band.dark, .strings-band, .cta) {
+    --k: calc(1 - var(--e, 1));
+    clip-path: inset(calc(var(--k) * 60px) calc(var(--k) * 6%) 0 round calc(var(--k) * 64px));
+  }
+
+  /* Headings rise out of a mask; the intro text follows a beat later. */
+  .fx .section-head > :first-child { translate: 0 calc((1 - var(--e, 1)) * 80px); clip-path: inset(0 0 calc((1 - var(--e, 1)) * 100%) 0); }
+  .fx .section-head > :nth-child(2) { --l: clamp(0, calc(var(--e, 1) * 1.4 - .4), 1); translate: 0 calc((1 - var(--l)) * 60px); opacity: var(--l); }
+
+  /* Card grids deal in one by one, tipping up from the floor in 3D. */
+  .fx :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) { perspective: 1300px; }
+  .fx :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) > * {
+    --l: clamp(0, calc(var(--e, 1) * 1.9 - var(--i, 0) * .15), 1);
+    translate: 0 calc((1 - var(--l)) * 110px);
+    rotate: x calc((1 - var(--l)) * 22deg);
+    opacity: var(--l);
+    transform-origin: 50% 100%;
+  }
+  :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) > :nth-child(2) { --i: 1; }
+  :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) > :nth-child(3) { --i: 2; }
+  :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) > :nth-child(4) { --i: 3; }
+  :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) > :nth-child(5) { --i: 4; }
+  :is(.problems, .agents, .work, .steps, .trust-grid, .timeline, .uc, .roi) > :nth-child(6) { --i: 5; }
+
+  /* The day timeline draws itself and each dot lights up as you reach it. */
+  .fx .timeline { position: relative; }
+  .fx .timeline::after { content: ""; position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: var(--glow); box-shadow: 0 0 12px var(--glow); transform-origin: top; scale: 1 clamp(0, calc(var(--e, 1) * 1.2 - .1), 1); }
+  .fx .timeline li::before { scale: calc(.4 + var(--l, 1) * .6); box-shadow: 0 0 calc(var(--l, 1) * 16px) var(--glow); }
+
+  /* The 7x stat punches in. */
+  .fx .speed-figure { scale: calc(.35 + var(--e, 1) * .65); }
+  .fx .cta-banner { scale: calc(.86 + var(--e, 1) * .14); }
+
+  /* The film scene opens like a camera iris, and the photo eases back as you pass. */
+  .fx .cine-film { clip-path: circle(calc(18% + var(--e, 1) * 82%) at 50% 45%); }
+  .fx .cine-film img { scale: calc(1.4 - var(--p, 1) * .35); }
+
+  /* The wire brain spins into place. */
+  .fx .network-art { rotate: calc((1 - var(--e, 1)) * -120deg); scale: calc(.55 + var(--e, 1) * .45); }
+
+  /* Vox drops in on its strings, swinging. */
+  .fx .strings-art { transform-origin: 50% 0; translate: 0 calc((1 - var(--e, 1)) * -260px); rotate: calc((1 - var(--e, 1)) * 14deg); }
+
+  /* Founder photo wipes up; the name tightens into place; Bytdesk turns as you scroll past. */
+  .fx .founder-photo { clip-path: inset(calc((1 - var(--e, 1)) * 100%) 0 0 0 round 32px); }
+  .fx .founder-copy h2 { letter-spacing: calc(-0.04em + (1 - var(--e, 1)) * 0.35em); }
+  .fx .venture .browser { transform: perspective(1400px) rotateY(calc((var(--p, .5) - .5) * -44deg)) rotateX(calc((var(--p, .5) - .5) * 12deg)); }
+
+  /* The giant marquee is also pushed sideways by the scroll. */
+  .fx .big-marquee-track { translate: calc(var(--p, 0) * -30%) 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

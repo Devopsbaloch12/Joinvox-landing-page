@@ -1,0 +1,78 @@
+import { useEffect } from 'react'
+
+// Elements whose scroll progress drives an effect in styles.css ("Scroll choreography").
+const FX_SELECTOR = [
+  '.hero', '.section-head', '.demo-band', '.network-band', '.network-art', '.cinematic', '.band.dark',
+  '.strings-band', '.strings-art', '.cta', '.problems', '.agents', '.uc', '.roi', '.steps', '.work',
+  '.trust-grid', '.timeline', '.founder', '.venture', '.big-marquee', '.speed', '.cta-banner',
+].join(',')
+
+// Section id -> label shown next to the Vox rail.
+const SECTION_LABELS = {
+  top: 'Meet Vox', demo: 'Live demo', 'how-it-helps': 'The problem', connections: 'One brain',
+  agents: 'Agents', 'use-cases': 'Industries', roi: 'Your ROI', how: 'How it works',
+  control: 'You stay in control', founder: 'The builder', faq: 'Questions', book: 'Get started',
+}
+
+const clamp01 = (n) => Math.min(1, Math.max(0, n))
+
+// Writes three CSS variables on each tracked element, all 0 to 1:
+//   --e  enter: 0 when its top reaches the bottom of the screen, 1 when it is well in view
+//   --p  pass:  0 entering, 1 when it has fully scrolled past
+//   --x  exit:  how far it has scrolled up out of view (used by the hero)
+// plus --scroll on <html> for the progress bar and the Vox rail.
+export function useScrollFx() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    const root = document.documentElement
+    const elements = [...document.querySelectorAll(FX_SELECTOR)]
+    const sections = [...document.querySelectorAll('section[id]')].filter((s) => SECTION_LABELS[s.id])
+    const railLabel = document.querySelector('.rail-label')
+    let currentLabel = ''
+    let frame = 0
+    root.classList.add('fx')
+
+    function update(force) {
+      frame = 0
+      const vh = window.innerHeight
+      const maxScroll = Math.max(1, root.scrollHeight - vh)
+      root.style.setProperty('--scroll', clamp01(window.scrollY / maxScroll).toFixed(4))
+
+      for (const el of elements) {
+        const r = el.getBoundingClientRect()
+        // Skip far-away elements after the first pass; they keep their last values.
+        if (!force && (r.bottom < -vh || r.top > vh * 2)) continue
+        el.style.setProperty('--e', clamp01((vh - r.top) / (vh * 0.75)).toFixed(3))
+        el.style.setProperty('--p', clamp01((vh - r.top) / (vh + r.height)).toFixed(3))
+        el.style.setProperty('--x', clamp01(-r.top / Math.max(r.height, 1)).toFixed(3))
+      }
+
+      const middle = vh / 2
+      const active = sections.find((s) => {
+        const r = s.getBoundingClientRect()
+        return r.top <= middle && r.bottom >= middle
+      })
+      const label = active ? SECTION_LABELS[active.id] : currentLabel
+      if (railLabel && label !== currentLabel) {
+        currentLabel = label
+        railLabel.textContent = label
+      }
+    }
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => update(false))
+    }
+    const onResize = () => update(true)
+
+    update(true)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+      root.classList.remove('fx')
+    }
+  }, [])
+}

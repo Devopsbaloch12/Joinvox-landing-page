@@ -10,6 +10,7 @@ export const NAV_LINKS = [
   { href: '#agents', label: 'Agents' },
   { href: '#use-cases', label: 'Industries' },
   { href: '#how', label: 'How it works' },
+  { href: '#founder', label: 'Founder' },
   { href: '#faq', label: 'FAQ' },
 ]
 
@@ -291,4 +292,37 @@ export const CINEMATIC_CAPTIONS = [
   'Whoever answers first, wins.',
   'Every follow-up you forget is a sale someone else makes.',
   'Vox never forgets. And never sleeps.',
+]
+
+export const FOUNDER = {
+  name: 'Arbaz Baloch',
+  role: 'CTO · Agentic AI Developer',
+  photo: '/arbaz-baloch.jpg',
+  bio: [
+    'Arbaz has spent 4+ years building scalable software for companies, from AI receptionists and outsourcing platforms to frontier model work.',
+    'Vox is where that experience turns into a service: AI agents that do real work for real businesses, built and run end to end.',
+  ],
+  facts: [
+    { value: '4+', label: 'Years building scalable systems' },
+    { value: '5', label: 'Companies and platforms shipped' },
+    { value: 'End to end', label: 'Agentic SaaS for HR, accounts, inventory' },
+  ],
+}
+
+// Currently leading: Bytdesk. Screenshot is the live HR app with demo data.
+export const CURRENT_VENTURE = {
+  name: 'Bytdesk',
+  title: 'Currently leading Bytdesk',
+  text: 'An end-to-end agentic SaaS system that runs the back office: HR, accounts, inventory and more, in one place, with AI built in.',
+  modules: ['HR & people', 'Payroll', 'Attendance & time off', 'Hiring', 'Accounts', 'Inventory', 'Marketing'],
+  screenshot: '/work/bytdesk-hr.jpg',
+  screenshotAlt: 'Bytdesk HR analytics dashboard showing people, attendance and leave, with a setup checklist',
+}
+
+// Experience: products Arbaz has worked on.
+export const EXPERIENCE = [
+  { name: "Let's HAB", url: 'https://letshab.com', domain: 'letshab.com', text: 'AI receptionist for home services that answers, qualifies and books calls 24/7.', image: '/work/letshab.jpg' },
+  { name: 'PremierCore Solutions', url: 'https://premiercore.solutions', domain: 'premiercore.solutions', text: 'Outsourcing built for the AI era, with AI-routed omnichannel operations.', image: '/work/premiercore.jpg' },
+  { name: 'IPS BPO', url: 'https://ipsbpo.com', domain: 'ipsbpo.com', text: 'BPO services and business solutions for scalable growth.', image: '/work/ipsbpo.jpg' },
+  { name: 'Turing', url: 'https://turing.com', domain: 'turing.com', text: 'Worked on a frontier AI model project.', image: null },
 ]
