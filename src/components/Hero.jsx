@@ -14,13 +14,13 @@ export default function Hero() {
           and run it for you.
         </p>
         <div className="row">
-          <a className="btn glow" href={BOOKING_URL}>Book a free call <Icon name="arrow" size={18} strokeWidth={2.4} /></a>
-          <a className="btn ghost" href="#demo">Watch Vox work</a>
+          <a className="btn glow" href={BOOKING_URL}>Get your free agent plan <Icon name="arrow" size={18} strokeWidth={2.4} /></a>
+          <a className="btn ghost" href="#roi">Calculate your ROI</a>
         </div>
         <ul className="ticks">
           <li><Icon name="check" size={18} strokeWidth={2.6} />Built for your business, not a template</li>
           <li><Icon name="check" size={18} strokeWidth={2.6} />Hands off to your team when it matters</li>
-          <li><Icon name="check" size={18} strokeWidth={2.6} />Live in days</li>
+          <li><Icon name="check" size={18} strokeWidth={2.6} />Live in days, <a href="#demo">see it work</a></li>
         </ul>
       </div>
 

@@ -1,4 +1,4 @@
-import { PROBLEMS, INDUSTRIES } from '../content.js'
+import { PROBLEMS, INDUSTRIES, SPEED_STAT } from '../content.js'
 
 export default function Problems() {
   return (
@@ -11,11 +11,24 @@ export default function Problems() {
         <div className="problems">
           {PROBLEMS.map((p) => (
             <article key={p.title} className="problem">
+              <div className="notif" aria-hidden="true">
+                <small>{p.visual.label}</small>
+                <span>{p.visual.text}</span>
+              </div>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
             </article>
           ))}
         </div>
+
+        <figure className="speed">
+          <p className="speed-figure">{SPEED_STAT.figure}</p>
+          <div>
+            <blockquote>{SPEED_STAT.text}</blockquote>
+            <figcaption>Source: {SPEED_STAT.source}. Vox replies in seconds, at any hour.</figcaption>
+          </div>
+        </figure>
+
         <div className="industries">
           <span>Built for</span>
           {INDUSTRIES.map((name) => <em key={name}>{name}</em>)}

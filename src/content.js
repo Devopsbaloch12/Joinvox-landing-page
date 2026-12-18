@@ -1,11 +1,14 @@
 // All page copy lives here so marketing changes don't touch components.
 
-// TODO: replace with your real booking link (e.g. Calendly) before going live.
-export const BOOKING_URL = 'mailto:hello@joinvoxbot.com?subject=Vox%20agent%20call'
+// Where every "book a call" button goes. '#book' scrolls to the lead form at the bottom.
+// Swap for a Calendly (or similar) link if you'd rather take bookings directly.
+export const BOOKING_URL = '#book'
 
 export const NAV_LINKS = [
-  { href: '#how-it-helps', label: 'What it does' },
+  { href: '#demo', label: 'Demo' },
+  { href: '#roi', label: 'ROI' },
   { href: '#agents', label: 'Agents' },
+  { href: '#use-cases', label: 'Industries' },
   { href: '#how', label: 'How it works' },
   { href: '#faq', label: 'FAQ' },
 ]
@@ -90,14 +93,17 @@ export const DEMOS = [
 
 export const PROBLEMS = [
   {
+    visual: { label: 'Missed · 10:12 pm', text: 'Hi, how much for a 3 month package?' },
     title: 'The 10pm lead',
     text: 'Someone messages asking for a price. You see it at breakfast. By then they have booked with whoever answered first.',
   },
   {
+    visual: { label: '14th time today', text: 'Are you open on Sunday?' },
     title: 'The same question, all day',
     text: '"Are you open Sunday?" "Do you deliver?" "How much is it?" You answer it again, and again, and again.',
   },
   {
+    visual: { label: 'Inbox', text: '214 unread · 3 urgent buried' },
     title: 'The inbox that wins',
     text: 'Quotes, invoices, follow-ups and newsletters pile up until the important email is buried on page three.',
   },
@@ -188,4 +194,73 @@ export const NETWORK_POINTS = [
   'Remembers each customer across every channel',
   'Updates your CRM and calendar as it works',
   'Hands off to your team with the full context',
+]
+
+// Lead form: paste a form endpoint (e.g. Formspree, Basin, your own API) to receive submissions.
+// Left empty, the form opens the visitor's email app with everything filled in, sent to CONTACT_EMAIL.
+export const FORM_ENDPOINT = ''
+// TODO: replace with your real inbox.
+export const CONTACT_EMAIL = 'hello@joinvoxbot.com'
+
+// Public research shown in the speed section. Keep the source with the number.
+export const SPEED_STAT = {
+  figure: '7x',
+  text: 'Businesses that reply to a new lead within an hour are nearly seven times as likely to qualify it as those that reply even an hour later.',
+  source: 'Harvard Business Review, “The Short Life of Online Sales Leads”, 2011',
+}
+
+// ROI calculator starting values. Visitors change them; these are just sensible defaults.
+export const ROI_DEFAULTS = {
+  enquiries: 300,
+  missedPct: 30,
+  recoveredPct: 50,
+  closePct: 10,
+  dealValue: 500,
+  hoursPerWeek: 12,
+  hourlyCost: 25,
+}
+
+export const USE_CASES = [
+  {
+    id: 'real-estate',
+    name: 'Real estate',
+    headline: 'Every property enquiry answered, qualified and booked for a viewing.',
+    handles: ['Replies to portal and WhatsApp enquiries instantly', 'Asks budget, area, timeline and financing', 'Books viewings into your agents’ calendars', 'Re-engages buyers when new listings match'],
+    example: { them: 'Is the 3 bed in Westfield still available?', vox: 'It is! It’s $435k with a garden. Are you buying with a mortgage, and when would you like to view it?' },
+  },
+  {
+    id: 'property',
+    name: 'Property management',
+    headline: 'Tenants get answers at 2am. Your managers get a clean list in the morning.',
+    handles: ['Logs and triages repair requests by urgency', 'Books contractors and updates tenants', 'Sends rent, renewal and inspection reminders', 'Screens applicants and books viewings'],
+    example: { them: 'The heating isn’t working in 12C', vox: 'Sorry about that. I’ve logged it as urgent and an engineer can come tomorrow 8 to 10am. Does that work?' },
+  },
+  {
+    id: 'clinics',
+    name: 'Clinics & dental',
+    headline: 'Fewer empty chairs and fewer calls to the front desk.',
+    handles: ['Books, moves and confirms appointments', 'Sends reminders to cut no-shows', 'Answers prices, insurance and opening hours', 'Fills cancellations from a waitlist'],
+    example: { them: 'Can I move my cleaning to next week?', vox: 'Of course. I have Tuesday 10am or Thursday 4pm with Dr. Patel. Which suits you?' },
+  },
+  {
+    id: 'ecommerce',
+    name: 'E-commerce',
+    headline: 'Support that answers “where’s my order?” before it becomes a refund.',
+    handles: ['Tracks orders and shares delivery updates', 'Handles returns and exchanges by your policy', 'Recommends products and recovers abandoned carts', 'Escalates angry customers to a person'],
+    example: { them: 'Do you have this in a medium?', vox: 'Medium is back in stock in black and sand. Want me to add one to your cart?' },
+  },
+  {
+    id: 'services',
+    name: 'Home services',
+    headline: 'Win the job while your team is on the job.',
+    handles: ['Quotes standard jobs from your price list', 'Books site visits around your crew’s schedule', 'Sends “on the way” and follow-up messages', 'Asks happy customers for a review'],
+    example: { them: 'How much to service a boiler?', vox: 'A standard service is $120. I have Friday morning free, shall I book you in?' },
+  },
+  {
+    id: 'agencies',
+    name: 'Agencies & consultants',
+    headline: 'Qualify inbound leads and keep clients updated, without a coordinator.',
+    handles: ['Qualifies inbound leads against your criteria', 'Books discovery calls', 'Chases approvals, invoices and missing info', 'Sends weekly status updates to clients'],
+    example: { them: 'We need a new website, what does it cost?', vox: 'Projects usually start at $8k. What’s your timeline? I can book a call with our lead this week.' },
+  },
 ]
