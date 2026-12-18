@@ -6,7 +6,7 @@ import 'lenis/dist/lenis.css'
 const FX_SELECTOR = [
   '.hero', '.manifesto', '.section-head', '.demo-band', '.network-band', '.network-art', '.cinematic', '.band.dark',
   '.strings-band', '.strings-art', '.cta', '.problems', '.agents', '.uc', '.roi', '.steps', '.work',
-  '.trust-grid', '.timeline', '.founder', '.venture', '.big-marquee', '.speed', '.cta-banner',
+  '.trust-grid', '.timeline', '.founder-intro', '.journey', '.big-marquee', '.speed', '.cta-banner',
 ].join(',')
 
 // Section id -> label shown next to the Vox rail.

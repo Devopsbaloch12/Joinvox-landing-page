@@ -298,6 +298,7 @@ export const FOUNDER = {
   name: 'Arbaz Baloch',
   role: 'CTO · Agentic AI Developer',
   photo: '/arbaz-baloch.jpg',
+  chips: ['Agentic AI', 'SaaS at scale', 'Automation', '4+ years shipping'],
   bio: [
     'Arbaz has spent 4+ years building scalable software for companies, from AI receptionists and outsourcing platforms to frontier model work.',
     'Vox is where that experience turns into a service: AI agents that do real work for real businesses, built and run end to end.',
