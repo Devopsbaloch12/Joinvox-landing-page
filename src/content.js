@@ -264,3 +264,31 @@ export const USE_CASES = [
     example: { them: 'We need a new website, what does it cost?', vox: 'Projects usually start at $8k. What’s your timeline? I can book a call with our lead this week.' },
   },
 ]
+
+export const HERO_VERBS = ['sells', 'replies', 'books', 'supports', 'closes']
+
+export const HERO_FACTS = [
+  { value: '24/7', label: 'Always on, weekends included' },
+  { value: 'Seconds', label: 'To reply to every enquiry' },
+  { value: 'Days', label: 'From first call to live' },
+]
+
+// Example actions for the scrolling strip under the hero.
+export const TICKER = [
+  'Viewing booked · Harbor Lofts',
+  'Lead qualified · Northside Fitness',
+  'Order #48213 tracked · Loom & Lane',
+  '51 emails sorted before 8am',
+  'Repair logged · Unit 4B',
+  'Cold lead re-engaged · Brightway Homes',
+  'No-show reminder sent · 14 patients',
+  'Quote sent · Boiler service',
+]
+
+// Captions that play over the cinematic photo, like subtitles.
+export const CINEMATIC_CAPTIONS = [
+  'Your customer messages at 11pm.',
+  'Whoever answers first, wins.',
+  'Every follow-up you forget is a sale someone else makes.',
+  'Vox never forgets. And never sleeps.',
+]

@@ -1,8 +1,11 @@
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
+import Ticker from './components/Ticker.jsx'
+import BigMarquee from './components/BigMarquee.jsx'
 import LiveDemo from './components/LiveDemo.jsx'
 import CtaBanner from './components/CtaBanner.jsx'
 import Problems from './components/Problems.jsx'
+import Cinematic from './components/Cinematic.jsx'
 import Network from './components/Network.jsx'
 import Agents from './components/Agents.jsx'
 import UseCases from './components/UseCases.jsx'
@@ -20,8 +23,10 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Ticker />
         <LiveDemo />
         <Problems />
+        <Cinematic />
         <Network />
         <Agents />
         <CtaBanner
@@ -34,6 +39,7 @@ export default function App() {
         <HowItWorks />
         <Trust />
         <Faq />
+        <BigMarquee text="Never miss another customer" />
         <LeadForm />
       </main>
       <Footer />
