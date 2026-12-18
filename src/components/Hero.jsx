@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import VoxBot from './VoxBot.jsx'
-import NetworkCanvas from './NetworkCanvas.jsx'
 import Icon from './Icon.jsx'
 import { BOOKING_URL, HERO_VERBS, HERO_FACTS } from '../content.js'
 
@@ -51,7 +50,6 @@ export default function Hero() {
       </div>
 
       <div className="hero-scene">
-        <NetworkCanvas className="hero-net" />
         <div className="bubble b1"><span><Icon name="check" size={14} strokeWidth={3} /></span>Trial booked for Thu 7pm</div>
         <div className="bubble b2"><span><Icon name="mail" size={14} strokeWidth={2.6} /></span>51 emails handled overnight</div>
         <div className="bubble b3"><span><Icon name="chat" size={14} strokeWidth={2.6} /></span>New WhatsApp lead replied</div>

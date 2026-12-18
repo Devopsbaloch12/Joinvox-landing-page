@@ -326,3 +326,25 @@ export const EXPERIENCE = [
   { name: 'IPS BPO', url: 'https://ipsbpo.com', domain: 'ipsbpo.com', text: 'BPO services and business solutions for scalable growth.', image: '/work/ipsbpo.jpg' },
   { name: 'Turing', url: 'https://turing.com', domain: 'turing.com', text: 'Worked on a frontier AI model project.', image: null },
 ]
+
+// Big statement that lights up word by word as you scroll. Words in MANIFESTO_GLOW are highlighted.
+export const MANIFESTO = 'Every message answered. Every lead followed up. Every customer remembered. While your team sleeps, Vox keeps your business moving.'
+export const MANIFESTO_GLOW = ['answered.', 'followed', 'remembered.', 'Vox']
+
+// The particle field's shape for each section, in page order.
+// x / y: centre of the shape as a share of the screen. scale: size relative to the screen.
+export const PARTICLE_SCENES = [
+  { section: 'top', shape: 'brain', x: 0.74, y: 0.5, scale: 0.66, alpha: 1 },
+  { section: 'manifesto', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.62, alpha: 0.85 },
+  { section: 'demo', shape: 'globe', x: 0.72, y: 0.55, scale: 0.5, alpha: 0.6 },
+  { section: 'how-it-helps', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.6, alpha: 0.4 },
+  { section: 'connections', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.7, alpha: 0.25 },
+  { section: 'agents', shape: 'bulb', x: 0.9, y: 0.36, scale: 0.34, alpha: 0.55 },
+  { section: 'use-cases', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.6, alpha: 0.35 },
+  { section: 'roi', shape: 'globe', x: 0.88, y: 0.3, scale: 0.34, alpha: 0.7 },
+  { section: 'how', shape: 'brain', x: 0.84, y: 0.32, scale: 0.36, alpha: 0.75 },
+  { section: 'control', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.6, alpha: 0.3 },
+  { section: 'founder', shape: 'globe', x: 0.26, y: 0.42, scale: 0.5, alpha: 0.6 },
+  { section: 'faq', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.6, alpha: 0.4 },
+  { section: 'book', shape: 'vox', x: 0.22, y: 0.8, scale: 0.28, alpha: 0.6 },
+]

@@ -3,6 +3,8 @@ import ScrollRail from './components/ScrollRail.jsx'
 import { useScrollFx } from './useScrollFx.js'
 import Hero from './components/Hero.jsx'
 import Ticker from './components/Ticker.jsx'
+import Manifesto from './components/Manifesto.jsx'
+import ParticleField from './components/ParticleField.jsx'
 import BigMarquee from './components/BigMarquee.jsx'
 import LiveDemo from './components/LiveDemo.jsx'
 import CtaBanner from './components/CtaBanner.jsx'
@@ -25,11 +27,13 @@ export default function App() {
 
   return (
     <>
+      <ParticleField />
       <ScrollRail />
       <Nav />
       <main>
         <Hero />
         <Ticker />
+        <Manifesto />
         <LiveDemo />
         <Problems />
         <Cinematic />

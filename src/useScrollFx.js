@@ -1,15 +1,17 @@
 import { useEffect } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 
 // Elements whose scroll progress drives an effect in styles.css ("Scroll choreography").
 const FX_SELECTOR = [
-  '.hero', '.section-head', '.demo-band', '.network-band', '.network-art', '.cinematic', '.band.dark',
+  '.hero', '.manifesto', '.section-head', '.demo-band', '.network-band', '.network-art', '.cinematic', '.band.dark',
   '.strings-band', '.strings-art', '.cta', '.problems', '.agents', '.uc', '.roi', '.steps', '.work',
   '.trust-grid', '.timeline', '.founder', '.venture', '.big-marquee', '.speed', '.cta-banner',
 ].join(',')
 
 // Section id -> label shown next to the Vox rail.
 const SECTION_LABELS = {
-  top: 'Meet Vox', demo: 'Live demo', 'how-it-helps': 'The problem', connections: 'One brain',
+  top: 'Meet Vox', manifesto: 'Why Vox', demo: 'Live demo', 'how-it-helps': 'The problem', connections: 'One brain',
   agents: 'Agents', 'use-cases': 'Industries', roi: 'Your ROI', how: 'How it works',
   control: 'You stay in control', founder: 'The builder', faq: 'Questions', book: 'Get started',
 }
@@ -20,6 +22,7 @@ const clamp01 = (n) => Math.min(1, Math.max(0, n))
 //   --e  enter: 0 when its top reaches the bottom of the screen, 1 when it is well in view
 //   --p  pass:  0 entering, 1 when it has fully scrolled past
 //   --x  exit:  how far it has scrolled up out of view (used by the hero)
+//   --pin pin:  progress through a tall pinned section (used by the manifesto)
 // plus --scroll on <html> for the progress bar and the Vox rail.
 export function useScrollFx() {
   useEffect(() => {
@@ -46,6 +49,7 @@ export function useScrollFx() {
         el.style.setProperty('--e', clamp01((vh - r.top) / (vh * 0.75)).toFixed(3))
         el.style.setProperty('--p', clamp01((vh - r.top) / (vh + r.height)).toFixed(3))
         el.style.setProperty('--x', clamp01(-r.top / Math.max(r.height, 1)).toFixed(3))
+        if (r.height > vh) el.style.setProperty('--pin', clamp01(-r.top / (r.height - vh)).toFixed(3))
       }
 
       const middle = vh / 2
@@ -60,17 +64,27 @@ export function useScrollFx() {
       }
     }
 
+    // Smooth, weighted scrolling. Lenis eases the real scroll position, so every effect glides.
+    const lenis = new Lenis({ lerp: 0.085, anchors: { offset: -72 } })
+    let lenisFrame = 0
+    const loop = (time) => {
+      lenis.raf(time)
+      lenisFrame = requestAnimationFrame(loop)
+    }
+    lenisFrame = requestAnimationFrame(loop)
+
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(() => update(false))
     }
     const onResize = () => update(true)
 
     update(true)
-    window.addEventListener('scroll', onScroll, { passive: true })
+    lenis.on('scroll', onScroll)
     window.addEventListener('resize', onResize)
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(lenisFrame)
+      lenis.destroy()
       window.removeEventListener('resize', onResize)
       root.classList.remove('fx')
     }
