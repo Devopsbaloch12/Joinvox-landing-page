@@ -333,8 +333,9 @@ export const MANIFESTO_GLOW = ['answered.', 'followed', 'remembered.', 'Vox']
 
 // The particle field's shape for each section, in page order.
 // x / y: centre of the shape as a share of the screen. scale: size relative to the screen.
+// mobile: optional overrides for phones (by default shapes are centred and dimmer there).
 export const PARTICLE_SCENES = [
-  { section: 'top', shape: 'brain', x: 0.74, y: 0.5, scale: 0.66, alpha: 1 },
+  { section: 'top', shape: 'brain', x: 0.74, y: 0.5, scale: 0.66, alpha: 1, mobile: { y: 0.3, scale: 0.62, alpha: 0.85 } },
   { section: 'manifesto', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.62, alpha: 0.85 },
   { section: 'demo', shape: 'globe', x: 0.72, y: 0.55, scale: 0.5, alpha: 0.6 },
   { section: 'how-it-helps', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.6, alpha: 0.4 },
@@ -347,4 +348,17 @@ export const PARTICLE_SCENES = [
   { section: 'founder', shape: 'globe', x: 0.26, y: 0.42, scale: 0.5, alpha: 0.6 },
   { section: 'faq', shape: 'chaos', x: 0.5, y: 0.5, scale: 0.6, alpha: 0.4 },
   { section: 'book', shape: 'vox', x: 0.22, y: 0.8, scale: 0.28, alpha: 0.6 },
+]
+
+// Live activity notes that cycle around Vox in the hero. icon: check | mail | chat | sales | home
+export const HERO_FEED = [
+  { icon: 'check', text: 'Trial booked for Thu 7pm' },
+  { icon: 'mail', text: '51 emails handled overnight' },
+  { icon: 'chat', text: 'New WhatsApp lead replied' },
+  { icon: 'sales', text: 'Lead qualified · $2,400/mo' },
+  { icon: 'home', text: 'Repair logged · Unit 4B' },
+  { icon: 'check', text: 'Viewing booked · Sat 11am' },
+  { icon: 'chat', text: 'Order #48213 tracked' },
+  { icon: 'mail', text: 'Supplier reply drafted' },
+  { icon: 'sales', text: 'Cold lead re-engaged' },
 ]

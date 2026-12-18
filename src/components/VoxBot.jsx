@@ -43,8 +43,8 @@ export default function VoxBot() {
           <circle cx="394" cy="200" r="26" fill="url(#vb-shell)" stroke="#b5bfcc" strokeWidth="2" />
         </g>
 
-        {/* head */}
-        <g>
+        {/* head: turns toward the cursor */}
+        <g className="vb-head">
           <ellipse cx="96" cy="150" rx="26" ry="46" fill="url(#vb-shell)" />
           <ellipse cx="94" cy="150" rx="13" ry="30" fill="#0b111b" stroke="#5ce1ff" strokeWidth="3" />
           <ellipse cx="354" cy="150" rx="26" ry="46" fill="url(#vb-shell)" />

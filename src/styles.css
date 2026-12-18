@@ -599,3 +599,55 @@ details p { padding-bottom: 22px; color: var(--soft); max-width: 62ch; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ===== Hero v3: live, watching, mobile-first ===== */
+.hero-copy { order: 1; }
+.hero-scene { order: 2; }
+
+/* Orbit rings and a radar sweep behind Vox. */
+.hero-orbit { position: absolute; z-index: 0; left: 50%; top: 44%; width: min(640px, 112%); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px dashed rgba(92, 225, 255, .26); animation: spin 48s linear infinite; pointer-events: none; }
+.hero-orbit::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 68%, rgba(92, 225, 255, .5) 88%, transparent 100%); -webkit-mask: radial-gradient(closest-side, transparent 95%, #000 96%); mask: radial-gradient(closest-side, transparent 95%, #000 96%); animation: spin 5s linear infinite reverse; }
+.hero-orbit::after { content: ""; position: absolute; inset: 21%; border-radius: 50%; border: 1px solid rgba(255, 179, 92, .22); }
+@keyframes spin { to { rotate: 360deg; } }
+
+/* Headline words rise in on load. */
+.h-word { display: inline-block; animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d, 0) * 90ms + 120ms); }
+@keyframes rise { from { opacity: 0; translate: 0 55%; } to { opacity: 1; translate: 0 0; } }
+
+/* Live notes pop in each time they change, then float. */
+.bubble { max-width: calc(100% - 24px); animation: bubble-in .55s cubic-bezier(.2, .9, .3, 1.3) both, float 6s ease-in-out .55s infinite; }
+@keyframes bubble-in { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+
+/* Vox turns its head and eyes toward the cursor; on touch screens it looks around by itself. */
+.vb-head { translate: calc(var(--lx, 0) * 7px) calc(var(--ly, 0) * 4px); transition: translate .3s ease-out; }
+.vb-face { translate: calc(var(--lx, 0) * 16px) calc(var(--ly, 0) * 10px); transition: translate .2s ease-out; }
+@media (hover: none) {
+  .vb-face { animation: shine 3s ease-in-out infinite, look 7s ease-in-out infinite; }
+  @keyframes look { 0%, 100% { translate: 0 0; } 25% { translate: -14px 4px; } 55% { translate: 14px -5px; } 78% { translate: 5px 7px; } }
+}
+
+/* Phones and small tablets: Vox first, headline right under it, everything in the first screen. */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-scene { order: 0; padding: 104px 0 0; }
+  .hero .voxbot { width: min(330px, 84%); }
+  .hero-orbit { top: 58%; width: min(420px, 108%); }
+  .hero-copy { padding-top: 4px; gap: 18px; }
+  .hero h1 { font-size: clamp(40px, 11.5vw, 64px); }
+  .hero .lead { font-size: 16px; }
+  .hero .row .btn { flex: 1 1 100%; justify-content: center; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 16px; }
+  .hero-facts dt { font-size: 19px; }
+  .hero-facts dd { font-size: 12px; line-height: 1.35; }
+  .bubble { font-size: 12.5px; padding: 7px 11px; gap: 8px; }
+  .bubble span { width: 20px; height: 20px; }
+  .b1 { top: 12px; left: 12px; right: auto; }
+  .b2 { top: 54px; right: 12px; left: auto; }
+  .b3 { display: flex; top: auto; bottom: 34%; left: 8px; }
+  /* No pull-back effect on phones: the hero is taller than the screen there. */
+  .fx .hero-copy, .fx .hero .voxbot, .fx .hero .bubble { translate: none; opacity: 1; scale: none; }
+}
+
+/* The sticky phone button waits until the hero (which has its own) is gone. */
+.mobile-cta { transition: translate .35s ease; }
+.fx:not(.past-hero) .mobile-cta { translate: 0 160%; }

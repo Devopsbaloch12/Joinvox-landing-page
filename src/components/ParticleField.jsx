@@ -130,18 +130,26 @@ export default function ParticleField() {
 
     let width = 0, height = 0, dpr = 1, frame = 0
     let anchors = []
+    let narrow = false
+    // Cursor position in screen pixels; particles near it are pushed away.
+    const mouse = { x: -9999, y: -9999 }
+    const onMouseMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY }
+    const onMouseLeave = () => { mouse.x = mouse.y = -9999 }
 
     function measure() {
       dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = window.innerWidth
       height = window.innerHeight
+      narrow = width < 760
       canvas.width = width * dpr
       canvas.height = height * dpr
       // Each scene starts when its section is 40% up the screen.
       anchors = PARTICLE_SCENES.map((scene) => {
         const el = document.getElementById(scene.section)
         const top = el ? el.getBoundingClientRect().top + window.scrollY : 0
-        return { ...scene, at: Math.max(0, top - height * 0.4) }
+        // On phones every shape sits centred (or where scene.mobile says) and a little dimmer.
+        const placed = narrow ? { ...scene, x: 0.5, alpha: scene.alpha * 0.6, ...scene.mobile } : scene
+        return { ...placed, at: Math.max(0, top - height * 0.4) }
       }).sort((a, b) => a.at - b.at)
     }
 
@@ -187,11 +195,19 @@ export default function ParticleField() {
           const rx = x * cos - z * sin
           const rz = x * sin + z * cos
           const persp = 1 / (1.6 - rz * 0.45)
-          const px = cx + rx * scale * persp
-          const py = cy + y * scale * persp
+          let px = cx + rx * scale * persp
+          let py = cy + y * scale * persp
+          const dx = px - mouse.x, dy = py - mouse.y
+          const d2 = dx * dx + dy * dy
+          if (d2 < 19600) { // within 140px of the cursor
+            const push = (1 - Math.sqrt(d2) / 140) * 46
+            const d = Math.sqrt(d2) || 1
+            px += (dx / d) * push
+            py += (dy / d) * push
+          }
           if (px < -10 || px > width + 10 || py < -10 || py > height + 10) continue
           ctx.globalAlpha = Math.min(1, alpha * (0.6 + 0.6 * clamp01((rz + 1) / 2)))
-          const s = sizes[i] * persp * 1.9
+          const s = sizes[i] * persp * (narrow ? 1.1 : 1.9)
           ctx.fillRect(px, py, s, s)
         }
       }
@@ -228,7 +244,11 @@ export default function ParticleField() {
     const onScroll = () => { if (reduceMotion && !frame) frame = requestAnimationFrame(draw) }
     window.addEventListener('resize', onResize)
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('mousemove', onMouseMove, { passive: true })
+    document.addEventListener('mouseleave', onMouseLeave)
     return () => {
+      window.removeEventListener('mousemove', onMouseMove)
+      document.removeEventListener('mouseleave', onMouseLeave)
       cancelAnimationFrame(frame)
       clearInterval(remeasure)
       window.removeEventListener('resize', onResize)

@@ -52,6 +52,9 @@ export function useScrollFx() {
         if (r.height > vh) el.style.setProperty('--pin', clamp01(-r.top / (r.height - vh)).toFixed(3))
       }
 
+      const hero = document.querySelector('.hero')
+      if (hero) root.classList.toggle('past-hero', hero.getBoundingClientRect().bottom < vh * 0.35)
+
       const middle = vh / 2
       const active = sections.find((s) => {
         const r = s.getBoundingClientRect()
