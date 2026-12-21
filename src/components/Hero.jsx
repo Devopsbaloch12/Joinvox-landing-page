@@ -1,41 +1,12 @@
-import { useEffect, useState } from 'react'
-import Reactor from './Reactor.jsx'
+import Hologram from './Hologram.jsx'
+import VoxConsole from './VoxConsole.jsx'
 import WaitlistForm from './WaitlistForm.jsx'
-import { PRODUCT, HERO_COMMANDS } from '../content.js'
-import { useTypewriter } from '../useTypewriter.js'
-
-const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-// Cycles through the example voice commands.
-function useCommandIndex(ms) {
-  const [index, setIndex] = useState(0)
-  useEffect(() => {
-    if (reducedMotion()) return undefined
-    const id = setInterval(() => setIndex((i) => (i + 1) % HERO_COMMANDS.length), ms)
-    return () => clearInterval(id)
-  }, [ms])
-  return index
-}
-
-// Live transcript under the reactor: the command types out, then the tool calls report OK.
-function Transcript() {
-  const command = HERO_COMMANDS[useCommandIndex(5200)]
-  const typed = useTypewriter(command.said, 28)
-  const done = typed.length === command.said.length
-  return (
-    <div className="panel transcript" data-label="VOICE INPUT // LIVE">
-      <p className="said">&gt; {typed}<span className={done ? 'caret off' : 'caret'} /></p>
-      <ul>
-        {done && command.tools.map((t, i) => (
-          <li key={t} style={{ animationDelay: `${0.2 + i * 0.4}s` }}><span>{t}</span><b>OK</b></li>
-        ))}
-      </ul>
-    </div>
-  )
-}
+import { useVox } from '../useVox.js'
+import { PRODUCT, HERO_SUGGESTIONS } from '../content.js'
 
 export default function Hero() {
-  // Mouse position as -1..1, used by the reactor layers for parallax.
+  const vox = useVox()
+  // Mouse position as -1..1, used by the SVG reactor layers (shown until the 3D hologram loads).
   const handleMove = (e) => {
     const box = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--mx', (((e.clientX - box.left) / box.width) * 2 - 1).toFixed(3))
@@ -61,8 +32,8 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-visual rise" style={{ '--d': 2 }}>
-          <Reactor />
-          <Transcript />
+          <Hologram />
+          <VoxConsole vox={vox} label="TALK TO VOX // LIVE" suggestions={HERO_SUGGESTIONS} idPrefix="hero-vox" />
         </div>
       </div>
     </section>

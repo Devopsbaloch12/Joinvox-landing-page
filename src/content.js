@@ -15,13 +15,11 @@ export const NAV_LINKS = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-// Voice commands that cycle in the hero: what you say, then the tools Vox uses.
-export const HERO_COMMANDS = [
-  { said: 'Move my 3pm to tomorrow and tell the team.', tools: ['calendar · update event', 'slack · post message'] },
-  { said: 'Summarise unread email and draft the urgent replies.', tools: ['gmail · search', 'gmail · create draft'] },
-  { said: 'Open an issue for the login bug and assign it to me.', tools: ['github · create issue'] },
-  { said: 'Add this week’s sign-ups to the sales sheet.', tools: ['database · query', 'sheets · append rows'] },
-]
+// Example requests shown as chips under the hero's talk-to-Vox console.
+export const HERO_SUGGESTIONS = ['Move my 3pm to tomorrow', 'Check my inbox', 'Open a GitHub issue for the login bug', 'Who built you?']
+
+// Example questions in the builder section's ask-Vox console.
+export const BUILDER_SUGGESTIONS = ['Who is Arbaz?', 'What has he built?', 'What is Bytdesk?', 'Tell me about DreamCore', 'How can I work with him?']
 
 // Apps labelled around the reactor in the hero (examples of MCP servers).
 export const REACTOR_LINKS = ['Calendar', 'Gmail', 'GitHub', 'Slack', 'Notion', 'Postgres']

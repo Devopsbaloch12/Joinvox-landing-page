@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { PROJECTS, NAV_LINKS, DEMOS, BUILDER, HERO_COMMANDS } from './content.js'
+import { PROJECTS, NAV_LINKS, DEMOS, BUILDER, HERO_SUGGESTIONS, BUILDER_SUGGESTIONS } from './content.js'
+import { answer, FALLBACK } from './vox.js'
 
 const publicFile = (path) => new URL(`../public${path}`, import.meta.url)
 
@@ -26,7 +27,10 @@ test('every menu link points at a section that exists', () => {
   }
 })
 
-test('every demo and hero command shows at least one tool call', () => {
+test('every demo shows at least one tool call', () => {
   for (const d of DEMOS) assert.ok(d.said && d.reply && d.calls.length > 0, d.id)
-  for (const c of HERO_COMMANDS) assert.ok(c.said && c.tools.length > 0, c.said)
+})
+
+test('every suggestion chip gets a real answer from Vox, not the fallback', () => {
+  for (const s of [...HERO_SUGGESTIONS, ...BUILDER_SUGGESTIONS]) assert.notEqual(answer(s), FALLBACK, s)
 })

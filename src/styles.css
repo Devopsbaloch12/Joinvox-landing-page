@@ -152,6 +152,55 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .streaks i { position: absolute; left: -40%; top: calc(8% + var(--i) * 13%); width: calc(260px + var(--i) * 40px); height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255, 140, 60, .0) 10%, rgba(255, 120, 50, .8) 70%, #fff6e0); rotate: -14deg; will-change: transform; opacity: 0; animation: streak calc(3.2s + var(--i) * .7s) linear infinite; animation-delay: calc(var(--i) * -1.3s); }
 @keyframes streak { 0% { transform: translateX(0); opacity: 0; } 10% { opacity: .9; } 70% { opacity: .9; } 100% { transform: translateX(220vw); opacity: 0; } }
 
+/* 3D hologram (three.js canvas) with the SVG reactor as a poster until it loads */
+.holo { position: relative; width: min(640px, 100%); aspect-ratio: 1; }
+.holo canvas { position: absolute; inset: -12%; width: 124% !important; height: 124% !important; opacity: 0; transition: opacity 1s; }
+.holo.is-ready canvas { opacity: 1; }
+.holo-poster { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .8s; }
+.holo.is-ready .holo-poster { opacity: 0; pointer-events: none; }
+.hero-visual .vox-console { width: min(500px, 100%); margin-top: -70px; }
+
+/* Talk-to-Vox console */
+.vox-console { display: grid; gap: 14px; padding: 22px 22px 18px; }
+.vc-top { display: flex; align-items: center; gap: 18px; }
+.vc-mic { position: relative; flex: none; display: grid; place-items: center; width: 68px; height: 68px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: radial-gradient(circle, #2a0b0e 58%, var(--red) 59% 74%, var(--gold) 75% 82%, transparent 83%); }
+.vc-mic-core { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #0d3b52; background: radial-gradient(circle, #fff, var(--core) 55%, var(--core-glow)); box-shadow: 0 0 18px rgba(127, 220, 255, .8); transition: transform .2s; }
+.vc-mic:hover .vc-mic-core { transform: scale(1.08); }
+.vc-ring { position: absolute; inset: 0; border: 2px solid var(--core-glow); border-radius: 50%; opacity: 0; }
+.is-listening .vc-ring { animation: ping 1.4s ease-out infinite; }
+.is-listening .vc-ring.r2 { animation-delay: .7s; }
+.is-listening .vc-mic-core { color: #fff; background: radial-gradient(circle, #ffb0a0, var(--red-hot) 60%); box-shadow: 0 0 22px var(--red-hot); }
+@keyframes ping { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.8); } }
+.vc-status { flex: 1; display: grid; gap: 8px; min-width: 0; }
+.vc-status b { font: 700 16px var(--hud); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.is-listening .vc-status b { color: var(--red-hot); }
+.is-speaking .vc-status b { color: var(--core); }
+.vc-wave { display: flex; align-items: center; gap: 3px; height: 26px; }
+.vc-wave i { flex: 1; height: 100%; background: linear-gradient(180deg, var(--core), var(--core-glow)); opacity: .35; transform: scaleY(.15); transform-origin: center; }
+.is-speaking .vc-wave i, .is-listening .vc-wave i { opacity: 1; animation: talk .8s ease-in-out infinite; animation-delay: calc(var(--b) * -.06s); }
+.is-listening .vc-wave i { background: linear-gradient(180deg, #ffb0a0, var(--red-hot)); }
+.is-thinking .vc-wave i { opacity: .8; animation: think 1s ease-in-out infinite; animation-delay: calc(var(--b) * .04s); }
+@keyframes think { 0%, 100% { transform: scaleY(.15); } 50% { transform: scaleY(.6); } }
+.vc-heard { min-height: 1.5em; font: 500 15px/1.5 var(--mono); color: var(--text); }
+.vc-heard span { color: var(--mute); }
+.vc-log { display: grid; gap: 6px; }
+.vc-log li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; padding: 7px 10px; font: 400 12.5px var(--mono); border: 1px solid var(--line); opacity: 0; animation: log-in .35s forwards; }
+.vc-log code { font: inherit; } .vc-log code b { color: var(--gold); font-weight: 500; }
+.vc-log span { color: var(--soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vc-log em { font-style: normal; color: var(--core-glow); }
+@keyframes log-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+.vc-reply { padding: 12px 14px; font-size: 16px; line-height: 1.5; color: var(--text); background: linear-gradient(90deg, rgba(127, 220, 255, .1), transparent); border-left: 3px solid var(--core-glow); }
+.vc-form { display: flex; border: 1px solid var(--line-strong); background: rgba(10, 8, 10, .7); }
+.vc-form input { flex: 1; min-width: 0; padding: 11px 12px; border: 0; background: transparent; font: 400 14px var(--mono); color: var(--text); }
+.vc-form input::placeholder { color: var(--mute); }
+.vc-form input:focus { outline: none; }
+.vc-form:focus-within { border-color: var(--gold); }
+.vc-form button { padding: 0 14px; border: 0; color: #fff; background: linear-gradient(180deg, var(--red-hot), var(--red)); cursor: pointer; }
+.vc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vc-chips button { padding: 6px 11px; font: 600 13px var(--hud); letter-spacing: .08em; color: var(--soft); background: rgba(242, 181, 68, .06); border: 1px solid var(--line); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+.vc-chips button:hover { color: var(--gold-hi); border-color: var(--gold); background: rgba(242, 181, 68, .12); }
+.vc-note { font: 400 11px var(--mono); color: var(--mute); }
+
 /* Armour core */
 .reactor { position: relative; width: min(660px, 100%); height: auto; overflow: visible; fill: none; }
 .reactor .layer { transition: transform .4s ease-out; }
@@ -188,13 +237,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .link { opacity: 0; animation: fade .4s forwards; animation-delay: calc(1.1s + var(--i) * .15s); animation-play-state: paused; }
 .booted .link { animation-play-state: running; }
 
-/* Transcript */
-.transcript { width: min(460px, 100%); margin-top: -40px; padding: 22px 22px 18px; }
-.said { min-height: 3em; font: 500 15px/1.5 var(--mono); color: var(--text); }
-.transcript ul { display: grid; gap: 6px; margin-top: 12px; min-height: 52px; }
-.transcript li { display: flex; justify-content: space-between; gap: 12px; padding-top: 6px; border-top: 1px dashed var(--line); font: 400 13px var(--mono); color: var(--soft); opacity: 0; animation: fade .3s forwards; }
-.transcript li b { color: var(--gold); font-weight: 500; }
-
 /* Waitlist form */
 .waitlist { display: grid; gap: 14px; }
 .waitlist-compact { display: flex; gap: 8px; max-width: 560px; padding: 6px; border: 1px solid var(--line-strong); background: rgba(10, 8, 10, .72); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
@@ -215,8 +257,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-visual { order: -1; }
-  .reactor { width: min(440px, 100%); }
-  .transcript { margin-top: -10px; }
+  .holo { width: min(460px, 100%); }
+  .hero-visual .vox-console { margin-top: -40px; }
 }
 
 /* ---------- Statement (pinned, words power on) ---------- */
@@ -374,11 +416,31 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 560px) { .op-stats { grid-template-columns: minmax(0, 1fr); } .op-stats li { grid-template-columns: auto 1fr; align-items: center; gap: 16px; } }
 
+/* Dossier: ask-Vox console next to the projected project file */
+.builder .section-head { margin-bottom: clamp(36px, 4vw, 56px); }
+.dossier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: stretch; margin-top: clamp(48px, 6vw, 80px); }
+.projected { display: grid; align-content: start; gap: 0; padding: 22px; background: linear-gradient(180deg, #0b1218, #0d0a0c 70%); }
+.projected-screen { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; background: rgba(127, 220, 255, .06); border: 1px solid rgba(127, 220, 255, .35); box-shadow: 0 0 40px rgba(127, 220, 255, .18); animation: project-in .7s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 100%; }
+.projected-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: saturate(.85) brightness(.95); }
+.projected-screen b { font: 800 clamp(40px, 5vw, 64px) var(--hud); text-transform: uppercase; color: var(--core); text-shadow: 0 0 24px var(--core-glow); }
+.projected-lines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(127, 220, 255, .12) 0 1px, transparent 1px 4px), linear-gradient(180deg, rgba(127, 220, 255, .12), transparent 30%, transparent 70%, rgba(127, 220, 255, .2)); mix-blend-mode: screen; }
+@keyframes project-in { 0% { opacity: 0; transform: perspective(800px) rotateX(35deg) scaleY(.2); filter: brightness(3); } 40% { opacity: .6; } 100% { opacity: 1; transform: none; filter: none; } }
+.projected-beam { justify-self: center; width: 70%; height: 46px; background: linear-gradient(180deg, rgba(127, 220, 255, .28), transparent); clip-path: polygon(0 0, 100% 0, 60% 100%, 40% 100%); }
+.projected-info { display: grid; justify-items: start; gap: 6px; }
+.projected-info b { font: 800 clamp(26px, 2.6vw, 36px)/1 var(--hud); text-transform: uppercase; }
+.projected-info > span:not(.mission-status) { color: var(--soft); }
+.projected-info a, .projected-info em { display: inline-flex; align-items: center; gap: 6px; font: 400 13px var(--mono); font-style: normal; color: var(--gold); text-decoration: none; }
+.projected-info a:hover { color: var(--gold-hi); }
+@media (max-width: 900px) { .dossier { grid-template-columns: minmax(0, 1fr); } }
+/* Portrait flickers like a hologram while Vox talks about him. */
+.op-photo.is-talking img { animation: holo-talk .18s steps(2) infinite; }
+@keyframes holo-talk { 50% { filter: brightness(1.25) contrast(1.1) hue-rotate(-12deg); } }
+
 /* Mission log: project cards */
 .missions-label { margin: clamp(64px, 8vw, 110px) 0 26px; }
 .missions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .missions > li { display: grid; }
-.mission { display: grid; gap: 8px; align-content: start; padding: 14px 14px 22px; color: inherit; text-decoration: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.mission { display: grid; gap: 8px; align-content: start; width: 100%; padding: 14px 14px 20px; color: inherit; text-decoration: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
 .mission:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgba(255, 227, 160, .4), inset 0 0 0 1px rgba(242, 181, 68, .55), inset 0 -60px 80px -40px rgba(214, 31, 42, .45); }
 .mission:hover::after { background-position: 0 0, 250% 0; transition: background-position .9s ease-out; }
 .mission-shot { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; margin-bottom: 10px; overflow: hidden; background: linear-gradient(135deg, #3a0a10, #12090b); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
@@ -390,10 +452,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mission-status { padding: 3px 10px; font: 700 12px var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--soft); border: 1px solid var(--line-strong); white-space: nowrap; }
 .mission.live .mission-status { color: #fff; background: linear-gradient(180deg, var(--red-hot), var(--red)); border-color: var(--gold); }
 .mission-name { padding: 0 8px; font: 800 clamp(24px, 2.4vw, 32px)/1 var(--hud); text-transform: uppercase; transition: color .25s; }
-a.mission:hover .mission-name { color: var(--gold); }
+.mission:hover .mission-name { color: var(--gold); }
 .mission-kind { padding: 0 8px; font-size: 15px; color: var(--soft); }
 .mission-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 0 8px; font: 400 13px var(--mono); color: var(--gold-dim); }
-a.mission:hover .mission-link { color: var(--gold-hi); }
+.mission-link:hover { color: var(--gold-hi); }
+.mission-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 0 8px; }
+.mission-actions .mission-link { margin: 0; padding: 0; text-decoration: none; }
+.mission-ask { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; font: 700 13px var(--hud); letter-spacing: .18em; text-transform: uppercase; color: var(--core); background: rgba(127, 220, 255, .08); border: 1px solid rgba(127, 220, 255, .35); cursor: pointer; transition: background .2s, color .2s; }
+.mission-ask:hover { color: var(--bg); background: var(--core); }
+/* The card Vox is talking about lights up. */
+.mission.focus { box-shadow: inset 0 1px 0 rgba(255, 227, 160, .5), inset 0 0 0 2px rgba(127, 220, 255, .55), inset 0 -60px 80px -40px rgba(127, 220, 255, .25); }
+.mission.talking .mission-shot::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(127, 220, 255, .18) 0 2px, transparent 2px 5px); animation: flicker .25s steps(2) infinite; }
+@keyframes flicker { 50% { opacity: .4; } }
 @media (max-width: 1000px) { .missions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .missions { grid-template-columns: minmax(0, 1fr); } }
 
@@ -428,7 +498,7 @@ a.mission:hover .mission-link { color: var(--gold-hi); }
 /* ---------- Less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .op-corner, .op-photo figcaption, .rise, .link, .plate, .transcript li, .console-log li, .console-reply p { opacity: 1; }
+  .op-corner, .op-photo figcaption, .rise, .link, .plate, .vc-log li, .console-log li, .console-reply p { opacity: 1; }
   .statement { height: auto; }
   .statement-stage { position: static; height: auto; padding-block: 120px; }
   .statement-text span { opacity: 1; filter: none; }
