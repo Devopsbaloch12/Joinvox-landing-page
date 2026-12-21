@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
+import { setLenis } from './scroll.js'
 
 const clamp01 = (n) => Math.min(1, Math.max(0, n))
 
@@ -58,7 +59,8 @@ export function useScrollFx() {
       }
     }
 
-    const lenis = new Lenis({ lerp: 0.15, anchors: { offset: -72 } })
+    const lenis = new Lenis({ lerp: 0.12, anchors: true })
+    setLenis(lenis)
     let lenisFrame = 0
     const loop = (time) => {
       lenis.raf(time)
@@ -73,6 +75,7 @@ export function useScrollFx() {
     return () => {
       cancelAnimationFrame(frame)
       cancelAnimationFrame(lenisFrame)
+      setLenis(null)
       lenis.destroy()
       io.disconnect()
       window.removeEventListener('resize', update)

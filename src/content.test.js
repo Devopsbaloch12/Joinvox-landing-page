@@ -1,7 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { PROJECTS, NAV_LINKS, DEMOS, BUILDER, HERO_SUGGESTIONS, BUILDER_SUGGESTIONS } from './content.js'
+import { PROJECTS, NAV_LINKS, BUILDER, HERO_SUGGESTIONS, BUILDER_SUGGESTIONS } from './content.js'
+import { CHAPTERS } from './flight/path.js'
 import { answer, FALLBACK } from './vox.js'
 
 const publicFile = (path) => new URL(`../public${path}`, import.meta.url)
@@ -22,13 +23,12 @@ test('project links are absolute https URLs', () => {
 test('every menu link points at a section that exists', () => {
   const componentsDir = new URL('./components/', import.meta.url)
   const source = readdirSync(componentsDir).map((f) => readFileSync(new URL(f, componentsDir), 'utf8')).join('\n')
+  // Flight chapters get their ids from CHAPTERS; other sections have them written in the component.
+  const ids = new Set(CHAPTERS.map((c) => c.id))
   for (const link of [...NAV_LINKS, { href: '#waitlist' }, { href: '#top' }]) {
-    assert.ok(source.includes(`id="${link.href.slice(1)}"`), `no section with id for ${link.href}`)
+    const id = link.href.slice(1)
+    assert.ok(ids.has(id) || source.includes(`id="${id}"`), `no section with id for ${link.href}`)
   }
-})
-
-test('every demo shows at least one tool call', () => {
-  for (const d of DEMOS) assert.ok(d.said && d.reply && d.calls.length > 0, d.id)
 })
 
 test('every suggestion chip gets a real answer from Vox, not the fallback', () => {

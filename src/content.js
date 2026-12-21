@@ -15,13 +15,13 @@ export const NAV_LINKS = [
   { href: '#faq', label: 'FAQ' },
 ]
 
-// Example requests shown as chips under the hero's talk-to-Vox console.
+// Example requests shown as chips in the talk-to-Vox console.
 export const HERO_SUGGESTIONS = ['Move my 3pm to tomorrow', 'Check my inbox', 'Open a GitHub issue for the login bug', 'Who built you?']
 
 // Example questions in the builder section's ask-Vox console.
 export const BUILDER_SUGGESTIONS = ['Who is Arbaz?', 'What has he built?', 'What is Bytdesk?', 'Tell me about DreamCore', 'How can I work with him?']
 
-// Apps labelled around the reactor in the hero (examples of MCP servers).
+// Apps labelled around the SVG reactor (shown when 3D is unavailable). Examples of MCP servers.
 export const REACTOR_LINKS = ['Calendar', 'Gmail', 'GitHub', 'Slack', 'Notion', 'Postgres']
 
 // Lines shown during the suit-up sequence on first visit.
@@ -33,9 +33,6 @@ export const BOOT_LINES = [
   'suit-up .................. complete',
 ]
 
-// Big statement that lights up word by word as you scroll. Words in STATEMENT_GLOW are highlighted.
-export const STATEMENT = 'You were not built to click through ten tabs. Say what you want. Vox plans it, flies through your apps and reports back.'
-export const STATEMENT_GLOW = ['Say', 'want.', 'Vox', 'flies']
 
 export const STEPS = [
   { step: '01', title: 'Speak', text: 'Tell Vox what you want in plain words, the way you would ask a person.' },
@@ -43,64 +40,13 @@ export const STEPS = [
   { step: '03', title: 'Vox acts', text: 'It uses your connected apps through MCP to do the work, then tells you what it did.' },
 ]
 
-// Illustrative commands for the demo section. Tool names are examples of MCP tools.
-export const DEMOS = [
-  {
-    id: 'meetings',
-    tab: 'Meetings',
-    said: 'Vox, I’m running late. Push my 3pm with Sara to tomorrow morning and let her know.',
-    reply: 'Done. Your 3pm with Sara is now tomorrow at 10am, and I sent her a note saying you’re running late.',
-    calls: [
-      { server: 'calendar', tool: 'find_event', detail: '“Sara” today 3pm' },
-      { server: 'calendar', tool: 'update_event', detail: 'moved to tomorrow 10:00' },
-      { server: 'email', tool: 'send_message', detail: 'to Sara: new time + apology' },
-    ],
-  },
-  {
-    id: 'inbox',
-    tab: 'Inbox',
-    said: 'What did I miss overnight? Draft replies to anything urgent.',
-    reply: '42 new emails. 3 are urgent: a contract question, a refund and an interview reschedule. Drafts are ready for all three.',
-    calls: [
-      { server: 'email', tool: 'search', detail: 'unread since 8pm' },
-      { server: 'email', tool: 'create_draft', detail: '× 3 urgent replies' },
-    ],
-  },
-  {
-    id: 'code',
-    tab: 'Code',
-    said: 'Create an issue for the checkout timeout bug, assign it to me and post it in the dev channel.',
-    reply: 'Issue #214 “Checkout times out on slow networks” is open and assigned to you. I shared it in #dev.',
-    calls: [
-      { server: 'github', tool: 'create_issue', detail: '#214 checkout timeout' },
-      { server: 'github', tool: 'add_assignee', detail: 'you' },
-      { server: 'slack', tool: 'post_message', detail: '#dev: link to #214' },
-    ],
-  },
-  {
-    id: 'data',
-    tab: 'Data',
-    said: 'How many people signed up this week? Put them in the sales sheet.',
-    reply: '128 sign-ups this week, up 22% on last week. All 128 are now in the “Leads” tab of your sales sheet.',
-    calls: [
-      { server: 'database', tool: 'query', detail: 'sign-ups, last 7 days' },
-      { server: 'sheets', tool: 'append_rows', detail: '128 rows → Leads' },
-    ],
-  },
-]
 
-// Example MCP servers shown in the connector grid. Vox works with any MCP server, not only these.
+// Example MCP servers orbiting Vox's core in the flight. Vox works with any MCP server, not only these.
 export const CONNECTORS = [
   'Gmail', 'Google Calendar', 'Google Drive', 'Slack', 'GitHub', 'Notion',
   'Linear', 'Postgres', 'Sheets', 'Filesystem', 'Browser', 'Your own API',
 ]
 
-export const FEATURES = [
-  { icon: 'mic', title: 'Voice first', text: 'Talk to Vox like you would to an assistant sitting next to you. No menus, no forms.' },
-  { icon: 'plug', title: 'Any MCP server', text: 'If an app has an MCP server, Vox can use it. Add your own tools the same way.' },
-  { icon: 'flow', title: 'Multi-step work', text: 'One sentence can become many actions across many apps. Vox plans the steps and carries them out.' },
-  { icon: 'check', title: 'Tells you what it did', text: 'Every request ends with a clear answer: what changed, where, and what still needs you.' },
-]
 
 export const BUILDER = {
   name: 'Arbaz Baloch',
