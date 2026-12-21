@@ -1,25 +1,16 @@
-import Nav from './components/Nav.jsx'
-import ScrollRail from './components/ScrollRail.jsx'
 import { useScrollFx } from './useScrollFx.js'
+import Boot from './components/Boot.jsx'
+import Hud from './components/Hud.jsx'
+import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
-import Ticker from './components/Ticker.jsx'
-import Manifesto from './components/Manifesto.jsx'
-import ParticleField from './components/ParticleField.jsx'
-import BigMarquee from './components/BigMarquee.jsx'
-import LiveDemo from './components/LiveDemo.jsx'
-import CtaBanner from './components/CtaBanner.jsx'
-import Problems from './components/Problems.jsx'
-import Cinematic from './components/Cinematic.jsx'
-import Network from './components/Network.jsx'
-import Agents from './components/Agents.jsx'
-import UseCases from './components/UseCases.jsx'
-import Roi from './components/Roi.jsx'
-import DayWithVox from './components/DayWithVox.jsx'
+import Statement from './components/Statement.jsx'
 import HowItWorks from './components/HowItWorks.jsx'
-import Trust from './components/Trust.jsx'
-import Founder from './components/Founder.jsx'
+import Commands from './components/Commands.jsx'
+import Mcp from './components/Mcp.jsx'
+import Features from './components/Features.jsx'
+import Builder from './components/Builder.jsx'
 import Faq from './components/Faq.jsx'
-import LeadForm from './components/LeadForm.jsx'
+import Waitlist from './components/Waitlist.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
@@ -27,31 +18,19 @@ export default function App() {
 
   return (
     <>
-      <ParticleField />
-      <ScrollRail />
+      <Boot />
+      <Hud />
       <Nav />
       <main>
         <Hero />
-        <Ticker />
-        <Manifesto />
-        <LiveDemo />
-        <Problems />
-        <Cinematic />
-        <Network />
-        <Agents />
-        <CtaBanner
-          title="Not sure which agent you need?"
-          text="Tell us what eats your week. We'll tell you which agent fixes it, free."
-        />
-        <UseCases />
-        <Roi />
-        <DayWithVox />
+        <Statement />
         <HowItWorks />
-        <Trust />
-        <Founder />
+        <Commands />
+        <Mcp />
+        <Features />
+        <Builder />
         <Faq />
-        <BigMarquee text="Never miss another customer" />
-        <LeadForm />
+        <Waitlist />
       </main>
       <Footer />
     </>

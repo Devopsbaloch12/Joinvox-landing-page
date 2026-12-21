@@ -1,14 +1,15 @@
+import SectionHead from './SectionHead.jsx'
 import { FAQS } from '../content.js'
 
 export default function Faq() {
   return (
-    <section className="band" id="faq">
+    <section className="section" id="faq" data-sector="Queries">
       <div className="wrap faq">
-        <h2>Questions before you hire one.</h2>
-        <div>
+        <SectionHead code="06" label="FAQ" title="Queries." />
+        <div className="faq-list reveal">
           {FAQS.map((f, i) => (
             <details key={f.q} open={i === 0}>
-              <summary>{f.q}</summary>
+              <summary><span>&gt;</span>{f.q}</summary>
               <p>{f.a}</p>
             </details>
           ))}

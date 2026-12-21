@@ -1,22 +1,20 @@
+import SectionHead from './SectionHead.jsx'
 import { STEPS } from '../content.js'
 
 export default function HowItWorks() {
   return (
-    <section className="band ice" id="how">
+    <section className="section" id="how" data-sector="Protocol">
       <div className="wrap">
-        <div className="section-head">
-          <h2>From first call to working agent.</h2>
-          <p className="lead">Your part is one conversation and access to the tools you want connected. We do everything else.</p>
-        </div>
-        <div className="steps">
-          {STEPS.map((s) => (
-            <div key={s.title} className="step">
-              <small>{s.when}</small>
+        <SectionHead code="01" label="How it works" title="You talk. Vox works." />
+        <ol className="steps">
+          {STEPS.map((s, i) => (
+            <li key={s.step} className="panel reveal" data-label={`STEP ${s.step}`} style={{ '--i': i }}>
+              <span className="step-num">{s.step}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )
