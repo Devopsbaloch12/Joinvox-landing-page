@@ -44,6 +44,9 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" data-sector="Core" onMouseMove={handleMove}>
+      <div className="streaks" aria-hidden="true">
+        {Array.from({ length: 7 }, (_, i) => <i key={i} style={{ '--i': i }} />)}
+      </div>
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="hud-label rise"><i className="live-dot" />{PRODUCT.stage}</p>
@@ -54,7 +57,7 @@ export default function Hero() {
           <p className="hero-intro rise" style={{ '--d': 3 }}>{PRODUCT.intro}</p>
           <div className="rise" style={{ '--d': 4 }}>
             <WaitlistForm compact idPrefix="hero" />
-            <p className="hero-note">VOICE FIRST · ANY MCP SERVER · BUILT BY ARBAZ BALOCH</p>
+            <p className="hero-note">VOICE FIRST · ANY MCP SERVER · ENGINEERED BY ARBAZ BALOCH</p>
           </div>
         </div>
         <div className="hero-visual rise" style={{ '--d': 2 }}>

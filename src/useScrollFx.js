@@ -26,20 +26,22 @@ export function useScrollFx() {
           io.unobserve(entry.target)
         }
       }
-    }, { rootMargin: '0px 0px -12% 0px' })
+    }, { rootMargin: '0px 0px -4% 0px' })
     reveals.forEach((el) => io.observe(el))
 
     const statement = document.querySelector('.statement')
     const sectors = [...document.querySelectorAll('[data-sector]')]
     const sectorName = document.querySelector('.hud-sector-name')
     const scrollPct = document.querySelector('.hud-scroll-pct')
+    const marker = document.querySelector('.hud-marker')
     let frame = 0
 
     function update() {
       frame = 0
       const vh = window.innerHeight
       const progress = clamp01(window.scrollY / Math.max(1, root.scrollHeight - vh))
-      root.style.setProperty('--scroll', progress.toFixed(4))
+      // Move the marker directly: a custom property on <html> would restyle the whole page every frame.
+      if (marker) marker.style.transform = `translateY(${(progress * marker.parentElement.clientHeight).toFixed(1)}px)`
       if (scrollPct) scrollPct.textContent = String(Math.round(progress * 100)).padStart(3, '0')
 
       if (statement) {
@@ -56,7 +58,7 @@ export function useScrollFx() {
       }
     }
 
-    const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -72 } })
+    const lenis = new Lenis({ lerp: 0.15, anchors: { offset: -72 } })
     let lenisFrame = 0
     const loop = (time) => {
       lenis.raf(time)

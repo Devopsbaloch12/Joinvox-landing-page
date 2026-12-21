@@ -6,7 +6,7 @@ export default function Features() {
   return (
     <section className="section" id="features" data-sector="Systems">
       <div className="wrap">
-        <SectionHead code="04" label="Why Vox" title="An agent, not a chatbot." />
+        <SectionHead code="04" label="Why Vox" title={<>An agent, <em>not a chatbot.</em></>} />
         <div className="features">
           {FEATURES.map((f, i) => (
             <article key={f.title} className="panel feature reveal" data-label={`SYS-0${i + 1}`} style={{ '--i': i }}>

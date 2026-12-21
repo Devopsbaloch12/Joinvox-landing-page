@@ -5,7 +5,7 @@ export default function Faq() {
   return (
     <section className="section" id="faq" data-sector="Queries">
       <div className="wrap faq">
-        <SectionHead code="06" label="FAQ" title="Queries." />
+        <SectionHead code="06" label="FAQ" title={<>Got <em>questions?</em></>} />
         <div className="faq-list reveal">
           {FAQS.map((f, i) => (
             <details key={f.q} open={i === 0}>

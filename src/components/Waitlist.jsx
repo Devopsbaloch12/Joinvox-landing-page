@@ -6,7 +6,7 @@ export default function Waitlist() {
       <div className="wrap waitlist-grid">
         <div className="reveal">
           <p className="hud-label"><b>07</b> // Early access</p>
-          <h2>Be first to talk to Vox.</h2>
+          <h2>Be first to <em>suit up.</em></h2>
           <p className="section-lead">Vox is opening in small batches. Request access and tell us the first job you'd hand it.</p>
         </div>
         <div className="panel waitlist-card reveal" data-label="ACCESS REQUEST // TERMINAL">

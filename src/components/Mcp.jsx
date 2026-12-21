@@ -10,7 +10,7 @@ export default function Mcp() {
       <div className="wrap mcp">
         <div className="mcp-copy">
           <SectionHead
-            code="03" label="Model Context Protocol" title="If it speaks MCP, Vox can use it."
+            code="03" label="Model Context Protocol" title={<>If it speaks MCP, <em>Vox can use it.</em></>}
             lead="MCP is the open standard for connecting AI agents to apps and tools. Plug in any MCP server and Vox can read, write and act in that app. Need something custom? Wrap your own API in an MCP server and Vox picks it up."
           />
         </div>

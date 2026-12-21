@@ -5,7 +5,7 @@ export default function HowItWorks() {
   return (
     <section className="section" id="how" data-sector="Protocol">
       <div className="wrap">
-        <SectionHead code="01" label="How it works" title="You talk. Vox works." />
+        <SectionHead code="01" label="How it works" title={<>You talk. <em>Vox works.</em></>} />
         <ol className="steps">
           {STEPS.map((s, i) => (
             <li key={s.step} className="panel reveal" data-label={`STEP ${s.step}`} style={{ '--i': i }}>

@@ -41,7 +41,7 @@ export default function Commands() {
   return (
     <section className="section" id="commands" data-sector="Demo">
       <div className="wrap">
-        <SectionHead code="02" label="Live demo" title="One sentence. Many apps." lead="Pick a request. Watch Vox hear it, use your apps over MCP and report back. Illustrative examples." />
+        <SectionHead code="02" label="Live demo" title={<>One sentence. <em>Many apps.</em></>} lead="Pick a request. Watch Vox hear it, use your apps over MCP and report back. Illustrative examples." />
         <div className="tabs reveal" role="tablist" aria-label="Example requests">
           {DEMOS.map((d) => (
             <button key={d.id} id={`cmd-tab-${d.id}`} role="tab" aria-selected={d.id === activeId}

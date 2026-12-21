@@ -3,8 +3,8 @@
 export const PRODUCT = {
   name: 'Vox',
   tagline: 'Say it. Vox does it.',
-  intro: 'A Jarvis-style AI agent you talk to. Connect any app through MCP, and Vox gets the work done across all of them, by voice.',
-  stage: 'Early access · Join the waitlist',
+  intro: 'Your own AI co-pilot. Talk to Vox and it takes over your apps for you: email, calendar, code and data. Any MCP server plugs straight in.',
+  stage: 'Early access · Suit-up list open',
 }
 
 export const NAV_LINKS = [
@@ -26,18 +26,18 @@ export const HERO_COMMANDS = [
 // Apps labelled around the reactor in the hero (examples of MCP servers).
 export const REACTOR_LINKS = ['Calendar', 'Gmail', 'GitHub', 'Slack', 'Notion', 'Postgres']
 
-// Lines shown while the HUD boots on first visit.
+// Lines shown during the suit-up sequence on first visit.
 export const BOOT_LINES = [
-  'VOX OS v1.0 // initializing',
-  'voice interface .......... online',
-  'MCP gateway .............. online',
+  'VOX ARMOR OS // suit-up sequence',
+  'voice core ............... online',
+  'MCP thrusters ............ armed',
   'tool registry ............ any server',
-  'agent core ............... ready',
+  'suit-up .................. complete',
 ]
 
 // Big statement that lights up word by word as you scroll. Words in STATEMENT_GLOW are highlighted.
-export const STATEMENT = 'Stop clicking through ten apps to get one thing done. Just say what you want. Vox plans it, uses your apps and reports back.'
-export const STATEMENT_GLOW = ['say', 'want.', 'Vox']
+export const STATEMENT = 'You were not built to click through ten tabs. Say what you want. Vox plans it, flies through your apps and reports back.'
+export const STATEMENT_GLOW = ['Say', 'want.', 'Vox', 'flies']
 
 export const STEPS = [
   { step: '01', title: 'Speak', text: 'Tell Vox what you want in plain words, the way you would ask a person.' },
@@ -108,6 +108,12 @@ export const BUILDER = {
   name: 'Arbaz Baloch',
   role: 'Lead AI Engineer · Builder of Vox',
   photo: '/arbaz-baloch.jpg',
+  // Count-up numbers in the builder section.
+  stats: [
+    { value: 4, suffix: '+', label: 'Years shipping software & AI' },
+    { value: 6, suffix: '', label: 'Products shipped or leading' },
+    { value: 1, suffix: '', label: 'Voice agent in the making: Vox' },
+  ],
   bio: [
     'Vox is built by Arbaz Baloch, a Lead AI Engineer with 4+ years of building scalable software and AI products for companies.',
     'He has shipped AI receptionists, outsourcing and BPO platforms and retail web platforms, worked on a frontier AI model project, and leads Bytdesk, an end-to-end agentic SaaS system.',

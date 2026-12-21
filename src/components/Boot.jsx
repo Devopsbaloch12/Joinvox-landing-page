@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { BOOT_LINES } from '../content.js'
+import { plate, plateStyle } from './Reactor.jsx'
 
-const BOOT_MS = 2300
+const PLATES = Array.from({ length: 8 }, (_, i) => i * 45)
+
+const BOOT_MS = 1500
 const SEEN_KEY = 'vox-booted'
 
-// Full-screen boot sequence, shown once per browser session. Click to skip.
+// Full-screen suit-up sequence: armour plates snap around the core, shown once per browser session. Click to skip.
 export default function Boot() {
   const [phase, setPhase] = useState(() => {
     const skip = sessionStorage.getItem(SEEN_KEY) || window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -27,8 +30,12 @@ export default function Boot() {
   if (phase === 'done') return null
   return (
     <div className={`boot${phase === 'leaving' ? ' leaving' : ''}`} onClick={() => setPhase('leaving')} aria-hidden="true">
-      <svg className="boot-rings" viewBox="-100 -100 200 200">
-        <circle r="90" className="b1" /><circle r="72" className="b2" /><circle r="54" className="b3" />
+      <svg className="boot-suit" viewBox="-100 -100 200 200">
+        {PLATES.map((deg, i) => (
+          <path key={deg} d={plate(62, 90, deg + 3, deg + 42)} className="boot-plate" style={plateStyle(deg + 22, i, 80)} />
+        ))}
+        <circle r="52" className="boot-ring" />
+        <circle r="38" className="boot-core" />
       </svg>
       <ol className="boot-lines">
         {BOOT_LINES.map((line, i) => <li key={line} style={{ '--i': i }}>{line}</li>)}

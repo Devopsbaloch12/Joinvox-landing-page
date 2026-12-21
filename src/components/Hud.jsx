@@ -18,8 +18,8 @@ export default function Hud() {
       <span className="hud-corner bl" /><span className="hud-corner br" />
       <div className="hud-ruler"><span className="hud-marker" /></div>
       <p className="hud-sector">SECTOR // <b className="hud-sector-name">Core</b></p>
-      <p className="hud-clock"><i className="live-dot" />SYS ONLINE · {time}</p>
-      <p className="hud-scroll">SCAN <b className="hud-scroll-pct">000</b>%</p>
+      <p className="hud-clock"><i className="live-dot" />ARMOR ONLINE · {time}</p>
+      <p className="hud-scroll">ALT <b className="hud-scroll-pct">000</b>%</p>
     </div>
   )
 }
